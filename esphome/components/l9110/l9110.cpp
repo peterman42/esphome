@@ -1,5 +1,6 @@
 #include "l9110.h"
 #include "esphome/core/log.h"
+#include <cmath>
 
 namespace esphome::l9110 {
 
@@ -93,7 +94,7 @@ void L9110::write_step_(int32_t step, int32_t dir) {
 
 uint8_t L9110::get_step_sequence_index_(int32_t step, uint8_t total_steps, int32_t dir) {
   if (dir < 0) {
-    return (total_steps - 1 - (step % total_steps)) % total_steps;
+    return (total_steps - (std::abs(step) % total_steps)) % total_steps;
   } else {
     return step % total_steps;
   }
