@@ -21,6 +21,13 @@ void L9110::setup() {
   this->pin_b_->setup();
   this->pin_c_->setup();
   this->pin_d_->setup();
+
+  // Ensure motor is stopped/idle on startup
+  this->pin_a_->digital_write(false);
+  this->pin_b_->digital_write(false);
+  this->pin_c_->digital_write(false);
+  this->pin_d_->digital_write(false);
+
   this->loop();
 }
 
